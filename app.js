@@ -38,7 +38,12 @@ function drawEditor() {
       if(owner) h[owner]=h[owner].filter(x=>x!==c);
       if(owner!==active) h[active].push(c);
       fill(h);
-    });if(owner){b.dataset.owned=owner;b.append(" "+owner);}row.append(b);});$("deck").append(row);
+    });
+    if(owner){b.dataset.owned=owner;b.append(" "+owner);}
+    b.classList.toggle("editor-muted",owner!==active&&(Boolean(owner)||h[active].length>=13));
+    b.classList.toggle("editor-selected",owner===active);
+    b.disabled=owner!==active&&(Boolean(owner)||h[active].length>=13);
+    row.append(b);});$("deck").append(row);
   });
 }
 function setupRecord(item) {

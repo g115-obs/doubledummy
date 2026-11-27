@@ -16,3 +16,6 @@ button,input,select{font:inherit;color:inherit}button,input,select{border:1px so
 .hand-field input:focus+.hand-colors{display:none}
 #table .cards .muted-card{opacity:.28}
 #table .cards .playable{opacity:1;background:#fff;border-color:#6e8a7b}
+#setup summary{width:fit-content;padding:9px 12px;border:1px solid #aac9ea;border-radius:7px;background:#e3f0ff;color:#163a63}
+#deck .editor-muted{opacity:.42}
+#deck .editor-selected{opacity:1;background:#dcecff;border-color:#5587bf}
