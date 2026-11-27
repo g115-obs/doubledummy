@@ -1,18 +1,18 @@
-import {seats,suits,ranks,deck,parseDeal,validate,pbn,parseContract,start,legal,play,difference,pbnRecords} from "./game.js";
+import {seats,suits,ranks,deck,parseDeal,validate,pbn,parseContract,start,legal,play,difference,pbnRecords,displayHand,normalizeHand} from "./game.js?v=3";
 const $=id=>document.getElementById(id), glyph={S:"♠",H:"♥",D:"♦",C:"♣",NT:"BA"};
 const rank=r=>({T:"10",Q:"D",J:"W"}[r]||r);
 let active="N", records=[], history=[], worker, request=0, timer, opening="";
 const handsFields=[...seats].map(s=>{
   const label=document.createElement("label");
-  label.textContent=s+" — ręka (PBN)";
-  const input=document.createElement("input"); input.placeholder="AKQ.JT9.876.5432"; input.autocomplete="off";
+  label.textContent=s+" — ręka";
+  const input=document.createElement("input"); input.placeholder="♠ AKDW.♥ 10987.♦ 654.♣ 32"; input.autocomplete="off";
   input.addEventListener("input",drawEditor);
   label.append(input); $("editHands").append(label); return input;
 });
 function draft() {
-  return Object.fromEntries([...seats].map((s,i)=>[s,handsFields[i].value.toUpperCase().split(".").flatMap((g,j)=>[...g.replace(/10/g,"T")].filter(r=>ranks.includes(r)&&j<4).map(r=>suits[j]+r))]));
+  return Object.fromEntries([...seats].map((s,i)=>[s,normalizeHand(handsFields[i].value).split(".").flatMap((g,j)=>[...g].filter(r=>ranks.includes(r)&&j<4).map(r=>suits[j]+r))]));
 }
-function fill(hands) {pbn(hands).slice(2).split(" ").forEach((x,i)=>handsFields[i].value=x);drawEditor();}
+function fill(hands) {pbn(hands).slice(2).split(" ").forEach((x,i)=>handsFields[i].value=displayHand(x));drawEditor();}
 function button(label,fn) {const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=fn;return b;}
 function cardButton(c,fn) {const b=button(glyph[c[0]]+rank(c[1]),fn);b.className="s"+c[0];return b;}
 function drawEditor() {
@@ -119,7 +119,7 @@ function render(scores){
   $("table").replaceChildren(f);$("undo").disabled=$("reset").disabled=history.length<2;
 }
 $("start").onclick=()=>{try{
-  const h=parseDeal("N:"+handsFields.map(i=>i.value.trim()).join(" "));
+  const h=parseDeal("N:"+handsFields.map(i=>normalizeHand(i.value)).join(" "));
   const c=parseContract($("contract").value),d=$("declarer").value;
   history=[start(h,c,d)];
   $("summary").textContent="Rozdanie "+$("boardNo").value+" · "+c.level+glyph[c.strain]+c.doubled+" "+d+" · "+$("vul").selectedOptions[0].textContent;

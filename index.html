@@ -4,7 +4,7 @@
 <section id="setup">
 <h2>Rozkład i kontrakt</h2>
 <div class="toolbar"><label>Wczytaj PBN lub JSON <input id="file" type="file" accept=".pbn,.json,.txt"></label><label id="recordField" hidden>Rozdanie z pliku<select id="record"></select></label><button id="demo" type="button">Przykładowe rozdanie</button></div>
-<p>Wybierz karty dotykiem lub wpisz ręce. Kolory wpisuj w kolejności ♠ ♥ ♦ ♣, oddzielając je kropkami. W zapisie PBN używaj Q dla damy, J dla waleta i T dla dziesiątki.</p>
+<p>Wybierz karty dotykiem lub wpisz ręce, np. ♠ AKDW.♥ 10987.♦ 654.♣ 32. Symbole kolorów są opcjonalne; zachowaj kolejność ♠ ♥ ♦ ♣ i kropki.</p>
 <div id="editHands" class="fields"></div>
 <details><summary>Wybieraj karty dotykiem</summary><div id="seatButtons" class="toolbar"></div><div id="deck"></div></details>
 <div class="fields meta"><label>Kontrakt <input id="contract" placeholder="np. 4S lub 3BA"></label><label>Rozgrywa <select id="declarer"><option value="">Wybierz</option><option>N</option><option>E</option><option>S</option><option>W</option></select></label><label>Nr rozdania <input id="boardNo" type="number" min="1" max="9999" value="1"></label><label>Założenia <select id="vul"><option value="none">Obie przed</option><option value="ns">NS po</option><option value="ew">WE po</option><option value="both">Obie po</option></select></label></div>
@@ -18,4 +18,4 @@
 <p class="note">Indeks przy karcie pokazuje wynik końcowy względem kontraktu z perspektywy rozgrywającego, przy optymalnej dalszej grze obu stron.</p>
 </section>
 <footer>Obliczenia lokalne · silnik <a href="engine/LICENSE">DDS 2.9.0</a></footer>
-</main><script type="module" src="app.js?v=2"></script></body></html>
+</main><script type="module" src="app.js?v=3"></script></body></html>

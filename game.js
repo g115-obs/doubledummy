@@ -21,6 +21,13 @@ export function validate(hands) {
   if (new Set(cards).size !== 52 || cards.some(c=>!deck.includes(c))) throw Error("Potrzeba 52 różnych, prawidłowych kart.");
   return hands;
 }
+export const suitGlyphs = "♠♥♦♣";
+export function displayHand(hand) {
+  return [...suitGlyphs].map((symbol,i)=>symbol+" "+hand.split(".")[i].replace(/Q/g,"D").replace(/J/g,"W").replace(/T/g,"10")).join(".");
+}
+export function normalizeHand(hand) {
+  return hand.toUpperCase().replace(/[♠♥♦♣\uFE0E\uFE0F\s]/g,"").replace(/10/g,"T").replace(/D/g,"Q").replace(/W/g,"J");
+}
 export function pbn(hands) {
   return "N:"+[...seats].map(s=>[...suits].map(k=>[...ranks].reverse().filter(r=>hands[s].includes(k+r)).join("")).join(".")).join(" ");
 }
