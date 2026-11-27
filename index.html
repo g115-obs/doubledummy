@@ -1,0 +1,21 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Double Dummy — analizator brydżowy</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><small>BRYDŻ · ANALIZA ROZGRYWKI</small><h1>Analizator rozdań</h1></header>
+<section id="setup">
+<h2>Rozkład i kontrakt</h2>
+<div class="toolbar"><label>Wczytaj PBN lub JSON <input id="file" type="file" accept=".pbn,.json,.txt"></label><label id="recordField" hidden>Rozdanie z pliku<select id="record"></select></label><button id="demo" type="button">Przykładowe rozdanie</button></div>
+<p>Wybierz karty dotykiem lub wpisz ręce. Kolory wpisuj w kolejności ♠ ♥ ♦ ♣, oddzielając je kropkami. W zapisie PBN używaj Q dla damy, J dla waleta i T dla dziesiątki.</p>
+<div id="editHands" class="fields"></div>
+<details><summary>Wybieraj karty dotykiem</summary><div id="seatButtons" class="toolbar"></div><div id="deck"></div></details>
+<div class="fields meta"><label>Kontrakt <input id="contract" placeholder="np. 4S lub 3BA"></label><label>Rozgrywa <select id="declarer"><option value="">Wybierz</option><option>N</option><option>E</option><option>S</option><option>W</option></select></label><label>Nr rozdania <input id="boardNo" type="number" min="1" max="9999" value="1"></label><label>Założenia <select id="vul"><option value="none">Obie przed</option><option value="ns">NS po</option><option value="ew">WE po</option><option value="both">Obie po</option></select></label></div>
+<button id="start" class="primary">Rozpocznij analizę</button><p id="error" role="alert"></p>
+</section>
+<section id="analysis" hidden>
+<div class="toolbar"><strong id="summary"></strong><button id="edit">Zmień rozdanie lub kontrakt</button></div>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="table"></div>
+<div class="toolbar"><button id="undo">Cofnij kartę</button><button id="reset">Wróć do wistu</button><button id="retry" hidden>Ponów obliczenie</button></div>
+<p class="note">Indeks przy karcie pokazuje wynik końcowy względem kontraktu z perspektywy rozgrywającego, przy optymalnej dalszej grze obu stron.</p>
+</section>
+<footer>Obliczenia lokalne · silnik <a href="engine/LICENSE">DDS 2.9.0</a></footer>
+</main><script type="module" src="app.js"></script></body></html>

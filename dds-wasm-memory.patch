@@ -1,0 +1,15 @@
+--- a/src/System.cpp
++++ b/src/System.cpp
+@@ -184,6 +184,12 @@
+   ncores = 1;
+   (void) System::GetCores(ncores);
+ 
++#ifdef __EMSCRIPTEN__
++  ncores = 1;
++  kilobytesFree = 64 * 1024;
++  return;
++#endif
++
+ #if defined(_WIN32) || defined(__CYGWIN__)
+   // Using GlobalMemoryStatusEx instead of GlobalMemoryStatus
+   // was suggested by Lorne Anderson.
