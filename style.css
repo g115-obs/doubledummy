@@ -11,7 +11,8 @@ button,input,select{font:inherit;color:inherit}button,input,select{border:1px so
 @media(max-width:480px){main{padding:8px}section{padding:8px}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.cards button{min-width:34px}}
 @media(max-width:759px){.layout{grid-template-areas:"north north" "west east" "trick trick" "south south"}.layout .N{grid-area:north}.layout .W{grid-area:west}.layout .E{grid-area:east}.layout .S{grid-area:south}.layout .center{grid-area:trick}}
 .hand-field{position:relative;display:block}
-.hand-colors{pointer-events:none;position:absolute;inset:1px;padding:7px;white-space:nowrap;overflow:hidden;font-weight:400}
+.hand-colors{pointer-events:none;position:absolute;inset:1px;padding:7px;white-space:pre;overflow:hidden;font-weight:400}
+.return-link{display:inline-block;margin-top:4px;padding:7px 10px;border:1px solid #aac9ea;border-radius:7px;background:#e3f0ff;color:#163a63;text-decoration:none;font-weight:700}
 .hand-field input.has-colors:not(:focus){color:transparent}
 .hand-field input:focus+.hand-colors{display:none}
 #table .cards .muted-card{opacity:.28}

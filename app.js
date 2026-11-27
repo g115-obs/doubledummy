@@ -1,11 +1,11 @@
-import {seats,suits,ranks,deck,parseDeal,validate,pbn,parseContract,start,legal,play,difference,pbnRecords,displayHand,normalizeHand} from "./game.js?v=3";
+import {seats,suits,ranks,deck,parseDeal,validate,pbn,parseContract,start,legal,play,difference,pbnRecords,displayHand,normalizeHand} from "./game.js?v=7";
 const $=id=>document.getElementById(id), glyph={S:"♠",H:"♥",D:"♦",C:"♣",NT:"BA"};
 const rank=r=>({T:"10",Q:"D",J:"W"}[r]||r);
 let active="N", records=[], history=[], worker, request=0, timer, opening="";
 const handsFields=[...seats].map(s=>{
   const label=document.createElement("label");
   label.textContent=s+" — ręka";
-  const input=document.createElement("input"); input.placeholder="♠ AKDW.♥ 10987.♦ 654.♣ 32"; input.autocomplete="off";
+  const input=document.createElement("input"); input.placeholder="♠AKDW  ♥10987  ♦654  ♣32"; input.autocomplete="off";
   const field=document.createElement("span"), preview=document.createElement("span");
   field.className="hand-field";preview.className="hand-colors";preview.setAttribute("aria-hidden","true");
   field.append(input,preview);label.append(field);$("editHands").append(label);
@@ -23,9 +23,9 @@ function drawEditor() {
     const preview=input.nextElementSibling, groups=normalizeHand(input.value).split(".");
     preview.replaceChildren();
     if(input.value&&groups.length===4){
-      displayHand(groups.join(".")).split(".").forEach((group,i)=>{
+      displayHand(groups.join(".")).split("  ").forEach((group,i)=>{
         const span=document.createElement("span");span.className="s"+suits[i];span.textContent=group;preview.append(span);
-        if(i<3)preview.append(".");
+        if(i<3)preview.append("  ");
       });
     }
     input.classList.toggle("has-colors",preview.hasChildNodes());
@@ -150,6 +150,20 @@ $("reset").onclick=()=>{history=history.slice(0,1);position();};
 $("retry").onclick=position;
 $("edit").onclick=()=>{request++;clearTimeout(timer);if(worker)worker.terminate();worker=null;$("analysis").hidden=true;$("setup").hidden=false;};
 drawEditor();
+const returnButton=$("returnSource");
+const clubURL="https://g115-obs.github.io/ktb-konin/";
+const resultsURL="https://g115-obs.github.io/wyniki-brydzowe/";
+const fromResults=document.referrer.startsWith(resultsURL)||new URLSearchParams(location.hash.slice(1)).has("turniej");
+const returnURL=fromResults?(document.referrer.startsWith(resultsURL)?document.referrer:resultsURL):clubURL;
+returnButton.textContent=fromResults?"Wróć do wyników":"Wróć do Brydża w Koninie";
+returnButton.href=returnURL;
+returnButton.addEventListener("click",event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  if(document.referrer.startsWith(clubURL)&&window.history.length>1&&!fromResults){window.history.back();return;}
+  window.close();
+  setTimeout(()=>location.assign(returnURL),150);
+});
 (async()=>{
   const params=new URLSearchParams(location.hash.slice(1)),tid=params.get("turniej");
   if(!tid)return;

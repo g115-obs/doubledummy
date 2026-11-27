@@ -23,10 +23,13 @@ export function validate(hands) {
 }
 export const suitGlyphs = "♠♥♦♣";
 export function displayHand(hand) {
-  return [...suitGlyphs].map((symbol,i)=>symbol+" "+hand.split(".")[i].replace(/Q/g,"D").replace(/J/g,"W").replace(/T/g,"10")).join(".");
+  return [...suitGlyphs].map((symbol,i)=>symbol+hand.split(".")[i].replace(/Q/g,"D").replace(/J/g,"W").replace(/T/g,"10")).join("  ");
 }
 export function normalizeHand(hand) {
-  return hand.toUpperCase().replace(/[♠♥♦♣\uFE0E\uFE0F\s]/g,"").replace(/10/g,"T").replace(/D/g,"Q").replace(/W/g,"J");
+  let value=hand.toUpperCase().replace(/[\uFE0E\uFE0F]/g,"");
+  const groups=value.match(/^\s*♠([^♥.]*)♥([^♦.]*)♦([^♣.]*)♣(.*)$/);
+  if(groups)value=groups.slice(1).join(".");
+  return value.replace(/[♠♥♦♣\s]/g,"").replace(/10/g,"T").replace(/D/g,"Q").replace(/W/g,"J");
 }
 export function pbn(hands) {
   return "N:"+[...seats].map(s=>[...suits].map(k=>[...ranks].reverse().filter(r=>hands[s].includes(k+r)).join("")).join(".")).join(" ");
