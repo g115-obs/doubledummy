@@ -150,26 +150,12 @@ $("reset").onclick=()=>{history=history.slice(0,1);position();};
 $("retry").onclick=position;
 $("edit").onclick=()=>{request++;clearTimeout(timer);if(worker)worker.terminate();worker=null;$("analysis").hidden=true;$("setup").hidden=false;};
 drawEditor();
-const returnButton=$("returnSource");
-const clubURL="https://g115-obs.github.io/ktb-konin/";
-const resultsURL="https://g115-obs.github.io/wyniki-brydzowe/";
-const fromResults=document.referrer.startsWith(resultsURL)||new URLSearchParams(location.hash.slice(1)).has("turniej");
-const returnURL=fromResults?(document.referrer.startsWith(resultsURL)?document.referrer:resultsURL):clubURL;
-returnButton.textContent=fromResults?"Wróć do wyników":"Wróć do Brydża w Koninie";
-returnButton.href=returnURL;
-returnButton.addEventListener("click",event=>{
-  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-  event.preventDefault();
-  if(document.referrer.startsWith(clubURL)&&window.history.length>1&&!fromResults){window.history.back();return;}
-  window.close();
-  setTimeout(()=>location.assign(returnURL),150);
-});
 (async()=>{
   const params=new URLSearchParams(location.hash.slice(1)),tid=params.get("turniej");
   if(!tid)return;
   try{
     if(!/^\d+$/.test(tid))throw Error("Nieprawidłowy numer turnieju.");
-    const base="https://g115-obs.github.io/wyniki-brydzowe/";
+    const base=new URL("../wyniki-brydzowe/",location.href).href;
     const read=async path=>{const res=await fetch(base+path);if(!res.ok)throw Error("Nie można pobrać danych turnieju.");return res.json();};
     const item=(await read("turnieje.json")).find(x=>String(x.id)===tid);
     if(!item||!/^turniej-[\w-]+\.json$/.test(item.file))throw Error("Nie znaleziono turnieju.");
