@@ -1,5 +1,7 @@
 importScripts("./engine/dds.js");
-const ready=createDDS();
+const ready=createDDS({
+  locateFile: name => new URL("./engine/" + name, self.location.href).href
+});
 self.onmessage=async ({data:{id,pbn,trump,first,trick}})=>{
   try {
     const dds=await ready, ptr=dds._malloc(52*4);

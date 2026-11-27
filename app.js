@@ -61,7 +61,7 @@ $("demo").onclick=()=>{
 $("boardNo").onchange=()=>$("vul").value=vulFor(+$("boardNo").value);
 function getWorker(){
   if(!worker){
-    worker=new Worker("./solver-worker.js");
+    worker=new Worker("./solver-worker.js?v=2");
     worker.onmessage=({data})=>{
       if(data.id!==request)return; clearTimeout(timer);
       if(data.error){failure(data.error);return;}
