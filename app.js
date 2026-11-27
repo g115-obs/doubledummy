@@ -6,8 +6,11 @@ const handsFields=[...seats].map(s=>{
   const label=document.createElement("label");
   label.textContent=s+" — ręka";
   const input=document.createElement("input"); input.placeholder="♠ AKDW.♥ 10987.♦ 654.♣ 32"; input.autocomplete="off";
+  const field=document.createElement("span"), preview=document.createElement("span");
+  field.className="hand-field";preview.className="hand-colors";preview.setAttribute("aria-hidden","true");
+  field.append(input,preview);label.append(field);$("editHands").append(label);
   input.addEventListener("input",drawEditor);
-  label.append(input); $("editHands").append(label); return input;
+  return input;
 });
 function draft() {
   return Object.fromEntries([...seats].map((s,i)=>[s,normalizeHand(handsFields[i].value).split(".").flatMap((g,j)=>[...g].filter(r=>ranks.includes(r)&&j<4).map(r=>suits[j]+r))]));
@@ -16,6 +19,17 @@ function fill(hands) {pbn(hands).slice(2).split(" ").forEach((x,i)=>handsFields[
 function button(label,fn) {const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=fn;return b;}
 function cardButton(c,fn) {const b=button(glyph[c[0]]+rank(c[1]),fn);b.className="s"+c[0];return b;}
 function drawEditor() {
+  for(const input of handsFields){
+    const preview=input.nextElementSibling, groups=normalizeHand(input.value).split(".");
+    preview.replaceChildren();
+    if(input.value&&groups.length===4){
+      displayHand(groups.join(".")).split(".").forEach((group,i)=>{
+        const span=document.createElement("span");span.className="s"+suits[i];span.textContent=group;preview.append(span);
+        if(i<3)preview.append(".");
+      });
+    }
+    input.classList.toggle("has-colors",preview.hasChildNodes());
+  }
   const h=draft(); $("seatButtons").replaceChildren(); $("deck").replaceChildren();
   [...seats].forEach(s=>{const b=button(s+" · "+h[s].length,()=>{active=s;drawEditor();});b.setAttribute("aria-pressed",String(s===active));$("seatButtons").append(b);});
   [...suits].forEach(s=>{const row=document.createElement("div");row.className="cards";
@@ -89,7 +103,7 @@ function position(){
 function label(n){return n>0?"+"+n:n===0?"=":String(n);}
 function render(scores){
   if(scores)$("status").dataset.pending="0";
-  const g=history[history.length-1], allowed=scores?legal(g):[];
+  const g=history[history.length-1], playable=legal(g), allowed=scores?playable:[];
   const f=document.createElement("div");f.className="layout";
   for(const s of "NWES"){
     const box=document.createElement("div");box.className="hand "+s+(seats[g.turn]===s&&g.played<52?" active":"");
@@ -100,6 +114,7 @@ function render(scores){
         const c=k+r;if(!g.hands[s].includes(c))continue;
         const b=cardButton(c,()=>{history.push(play(g,c));position();});
         b.disabled=!allowed.includes(c);
+        b.classList.add(playable.includes(c)?"playable":"muted-card");
         if(!b.disabled){const n=difference(g,scores[deck.indexOf(c)]),sup=document.createElement("sup");sup.textContent=label(n);sup.className=n>0?"plus":n<0?"minus":"equal";b.append(sup);}
         if(g.played===0&&c===opening){b.classList.add("lead");b.title="Wist zapisany przy stole";}
         row.append(b);

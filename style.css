@@ -10,3 +10,9 @@ button,input,select{font:inherit;color:inherit}button,input,select{border:1px so
 @media(min-width:760px){.layout{grid-template-columns:1fr 1.15fr 1fr}.layout .N,.layout .S{grid-column:2}.layout .W{grid-area:2/1}.layout .E{grid-area:2/3}.center{grid-area:2/2}}
 @media(max-width:480px){main{padding:8px}section{padding:8px}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.cards button{min-width:34px}}
 @media(max-width:759px){.layout{grid-template-areas:"north north" "west east" "trick trick" "south south"}.layout .N{grid-area:north}.layout .W{grid-area:west}.layout .E{grid-area:east}.layout .S{grid-area:south}.layout .center{grid-area:trick}}
+.hand-field{position:relative;display:block}
+.hand-colors{pointer-events:none;position:absolute;inset:1px;padding:7px;white-space:nowrap;overflow:hidden;font-weight:400}
+.hand-field input.has-colors:not(:focus){color:transparent}
+.hand-field input:focus+.hand-colors{display:none}
+#table .cards .muted-card{opacity:.28}
+#table .cards .playable{opacity:1;background:#fff;border-color:#6e8a7b}
