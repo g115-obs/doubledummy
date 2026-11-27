@@ -25,3 +25,7 @@ button,input,select{font:inherit;color:inherit}button,input,select{border:1px so
 #deck .cards button{color:var(--card-ink);background:var(--card-tint)}
 #deck .cards .editor-muted{opacity:.23}
 #deck .cards .editor-selected{opacity:1;color:#fff;background:var(--card-ink);border-color:var(--card-ink)}
+.portal-header{display:flex;align-items:center;gap:12px}
+.portal-home{flex:none}
+.portal-logo{display:block;width:120px;height:auto}
+@media(max-width:650px){.portal-logo{width:105px}.portal-header h1{font-size:1.55rem}}
