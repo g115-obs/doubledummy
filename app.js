@@ -40,7 +40,7 @@ function drawEditor() {
       fill(h);
     });
     if(owner){b.dataset.owned=owner;b.append(" "+owner);}
-    b.classList.toggle("editor-muted",owner!==active&&(Boolean(owner)||h[active].length>=13));
+    b.classList.toggle("editor-muted",Boolean(owner)&&owner!==active);
     b.classList.toggle("editor-selected",owner===active);
     b.disabled=owner!==active&&(Boolean(owner)||h[active].length>=13);
     row.append(b);});$("deck").append(row);

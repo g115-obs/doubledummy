@@ -17,5 +17,10 @@ button,input,select{font:inherit;color:inherit}button,input,select{border:1px so
 #table .cards .muted-card{opacity:.28}
 #table .cards .playable{opacity:1;background:#fff;border-color:#6e8a7b}
 #setup summary{width:fit-content;padding:9px 12px;border:1px solid #aac9ea;border-radius:7px;background:#e3f0ff;color:#163a63}
-#deck .editor-muted{opacity:.42}
-#deck .editor-selected{opacity:1;background:#dcecff;border-color:#5587bf}
+#deck .sS{--card-ink:#16181b;--card-tint:#e9ebef}
+#deck .sH{--card-ink:#c1121f;--card-tint:#fde7e9}
+#deck .sD{--card-ink:#9d174d;--card-tint:#fae7f0}
+#deck .sC{--card-ink:#075e45;--card-tint:#e2f3ea}
+#deck .cards button{color:var(--card-ink);background:var(--card-tint)}
+#deck .cards .editor-muted{opacity:.23}
+#deck .cards .editor-selected{opacity:1;color:#fff;background:var(--card-ink);border-color:var(--card-ink)}
